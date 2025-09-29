@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emekcieller | El Emeği Örgüler</title>
+  <meta name="description" content="Emekcieller - El emeği örgü ürünler. Sepete ekle, WhatsApp/Instagram/E-posta üzerinden sipariş ver. (Ödeme akışı demodur)" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    :root{
+      --brand: #e85d75;       /* canlı pembe */
+      --brand-dark: #cf415a;  /* koyu pembe */
+      --accent: #f59e0b;      /* amber */
+      --ink: #1f2937;         /* gri koyu */
+      --paper: #fff7ed;       /* sıcak krem */
+      --shadow-soft: 0 4px 20px rgba(0,0,0,0.08);
+      --shadow-medium: 0 8px 30px rgba(0,0,0,0.12);
+      --shadow-strong: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    body { 
+      font-family: 'Quicksand', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji','Segoe UI Emoji';
+      line-height: 1.6;
+    }
+    
+    /* Gelişmiş cam efekti */
+    .glass {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .scroll-smooth { scroll-behavior: smooth; }
+    
+    /* Renk rozetleri için gelişmiş halka efekti */
+    .swatch { 
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.9), 0 0 0 2px rgba(0,0,0,.08);
+      transition: all 0.2s ease;
+    }
+    .swatch:hover {
+      transform: scale(1.1);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.9), 0 0 0 3px rgba(0,0,0,.15);
+    }
+    
+    /* Gelişmiş animasyonlar */
+    @keyframes floatUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200px 0; }
+      100% { background-position: calc(200px + 100%) 0; }
+    }
+    
+    .fade-in { animation: floatUp 0.6s ease-out both; }
+    .slide-in-right { animation: slideInRight 0.5s ease-out both; }
+    .pulse-gentle { animation: pulse 2s ease-in-out infinite; }
+    
+    /* Hover efektleri */
+    .hover-lift {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hover-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-medium);
+    }
+    
+    /* Gradient butonlar */
+    .btn-gradient {
+      background: linear-gradient(135deg, var(--brand) 0%, #f472b6 100%);
+      transition: all 0.3s ease;
+    }
+    .btn-gradient:hover {
+      background: linear-gradient(135deg, var(--brand-dark) 0%, #ec4899 100%);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-medium);
+    }
+    
+    /* Yükleme animasyonu */
+    .loading-shimmer {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200px 100%;
+      animation: shimmer 1.5s infinite;
+    }
+    
+    /* Gelişmiş kart tasarımı */
+    .card-enhanced {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: var(--shadow-soft);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-enhanced:hover {
+      box-shadow: var(--shadow-medium);
+      transform: translateY(-2px);
+    }
+    
+    /* Gelişmiş form elemanları */
+    .input-enhanced {
+      transition: all 0.3s ease;
+      border: 2px solid rgba(229, 231, 235, 0.8);
+    }
+    .input-enhanced:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(232, 93, 117, 0.1);
+      transform: translateY(-1px);
+    }
+    
+    /* Gelişmiş sepet sayacı */
+    .cart-badge {
+      animation: pulse 0.3s ease-in-out;
+    }
+    
+    /* Smooth scroll için */
+    html { scroll-behavior: smooth; }
+    
+    /* Rotating background lights */
+    @keyframes rotateLight1 {
+      0% { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+    }
+    
+    @keyframes rotateLight2 {
+      0% { transform: rotate(120deg) translateX(200px) rotate(-120deg); }
+      100% { transform: rotate(480deg) translateX(200px) rotate(-480deg); }
+    }
+    
+    @keyframes rotateLight3 {
+      0% { transform: rotate(240deg) translateX(120px) rotate(-240deg); }
+      100% { transform: rotate(600deg) translateX(120px) rotate(-600deg); }
+    }
+    
+    .rotating-lights {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    
+    .light {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.6;
+    }
+    
+    .light-1 {
+      background: radial-gradient(circle, #f472b6, transparent);
+      animation: rotateLight1 20s linear infinite;
+    }
+    
+    .light-2 {
+      background: radial-gradient(circle, #fbbf24, transparent);
+      animation: rotateLight2 25s linear infinite;
+    }
+    
+    .light-3 {
+      background: radial-gradient(circle, #1e40af, transparent);
+      animation: rotateLight3 30s linear infinite;
+    }
+    
+    /* Responsive iyileştirmeleri */
+    @media (max-width: 640px) {
+      .fade-in { animation-delay: 0.1s; }
+    }
+  </style>
+</head>
+<body class="min-h-screen scroll-smooth bg-gradient-to-br from-rose-200 via-rose-100 to-amber-100 text-[var(--ink)] relative">
+  <!-- Rotating Background Lights -->
+  <div class="rotating-lights fixed inset-0 z-0">
+    <div class="light light-1"></div>
+    <div class="light light-2"></div>
+    <div class="light light-3"></div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 relative">
+    <div class="glass border-b border-rose-200/50 shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+        <a href="#hero" class="flex items-center gap-3 group hover-lift">
+          <span class="inline-flex h-11 w-11 rounded-2xl bg-gradient-to-br from-[var(--brand)] to-pink-500 text-white items-center justify-center shadow-lg group-hover:scale-105 transition-all duration-300">
+            <!-- Yarn ball icon -->
+            <svg viewBox="0 0 64 64" class="h-6 w-6"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <circle cx="28" cy="36" r="16" />
+              <path d="M14 28c10 0 14 12 28 12M16 38c8 0 14 8 24 8M22 22c6 2 10 8 20 8" />
+              <path d="M44 40c6 0 8 4 10 6" />
+            </g></svg>
+          </span>
+          <div>
+            <div class="text-xl font-bold tracking-wide bg-gradient-to-r from-[var(--brand)] to-pink-600 bg-clip-text text-transparent">Emekcieller</div>
+            <div class="text-xs text-rose-700/80 font-medium">El emeği örgüler</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#urunler" class="text-sm font-medium hover:text-[var(--brand)] transition-all duration-300 relative group">
+            Ürünler
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--brand)] transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="#hakkimizda" class="text-sm font-medium hover:text-[var(--brand)] transition-all duration-300 relative group">
+            Hakkımızda
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--brand)] transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="#iletisim" class="text-sm font-medium hover:text-[var(--brand)] transition-all duration-300 relative group">
+            İletişim
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--brand)] transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <button id="profileBtn" class="text-sm font-medium hover:text-[var(--brand)] transition-all duration-300 relative group">
+            Profil Bilgileri
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--brand)] transition-all duration-300 group-hover:w-full"></span>
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button id="openCartBtn" class="relative inline-flex items-center gap-2 rounded-2xl btn-gradient text-white px-5 py-2.5 text-sm font-semibold shadow-lg">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 6h15l-1.5 9h-12z" />
+              <path d="M6 6l-2-2" />
+              <circle cx="9" cy="20" r="1.5" />
+              <circle cx="18" cy="20" r="1.5" />
+            </svg>
+            Sepet
+            <span id="cartCount" class="cart-badge ml-1 inline-flex items-center justify-center h-6 min-w-[24px] rounded-full bg-white/95 text-[var(--brand)] text-xs font-bold px-1.5">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="relative overflow-hidden min-h-screen flex items-center z-10">
+    <!-- Background decorations -->
+    <div class="absolute inset-0 bg-gradient-to-br from-rose-50 via-pink-50 to-amber-50"></div>
+    <div class="absolute top-20 left-10 w-32 h-32 bg-rose-200/30 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-10 w-40 h-40 bg-amber-200/30 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/3 w-24 h-24 bg-pink-300/20 rounded-full blur-2xl"></div>
+    
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid md:grid-cols-2 gap-12 items-center">
+      <div class="fade-in space-y-8">
+        <div class="space-y-6">
+          <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight">
+            <span class="bg-gradient-to-r from-[var(--ink)] via-gray-800 to-[var(--ink)] bg-clip-text text-transparent">Sıcacık, sevgiyle</span>
+            <br>
+            <span class="bg-gradient-to-r from-[var(--brand)] via-pink-500 to-rose-500 bg-clip-text text-transparent">örülmüş</span>
+            <br>
+            <span class="bg-gradient-to-r from-[var(--ink)] via-gray-800 to-[var(--ink)] bg-clip-text text-transparent">el emeği örgüler</span>
+          </h1>
+          <p class="text-lg sm:text-xl text-rose-800/90 max-w-2xl leading-relaxed">
+            Emekcieller'de her parça özenle, hikayeyle ve kaliteli ipliklerle örülür. Hemen keşfet, favorilerini sepete ekle ve mesajla sipariş ver.
+          </p>
+        </div>
+        
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#urunler" class="inline-flex items-center gap-3 rounded-2xl btn-gradient text-white px-8 py-4 text-lg font-semibold shadow-xl hover-lift">
+            Ürünlere Göz At
+            <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#iletisim" class="inline-flex items-center gap-3 rounded-2xl bg-white/90 hover:bg-white px-8 py-4 text-lg font-semibold text-[var(--brand)] shadow-lg hover-lift backdrop-blur-sm border border-white/50">
+            İletişime Geç
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h8M12 8l4 4-4 4"/></svg>
+          </a>
+        </div>
+        
+        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/60 backdrop-blur-sm border border-white/50">
+          <div class="flex items-center gap-2">
+            <div class="flex -space-x-2">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-rose-400 to-pink-500 border-2 border-white"></div>
+              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 border-2 border-white"></div>
+              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-green-500 border-2 border-white"></div>
+            </div>
+            <span class="text-sm font-medium text-rose-900/80">0 mutlu müşteri</span>
+          </div>
+          <div class="text-xs text-rose-900/60 border-l border-rose-200 pl-4">
+            ⭐ 4.8/5 ortalama değerlendirme
+          </div>
+        </div>
+        
+        <div class="text-sm text-rose-900/70 bg-amber-50/80 rounded-xl p-3 border border-amber-200/50">
+          💡 <strong>Not:</strong> Ödeme akışı demodur. Siparişler WhatsApp/Instagram/E‑posta ile tamamlanır.
+        </div>
+      </div>
+      
+      <div class="relative slide-in-right">
+        <!-- Enhanced decorative knit illustration -->
+        <div class="relative">
+          <div class="absolute inset-0 bg-gradient-to-br from-rose-300/40 via-amber-200/40 to-pink-300/40 rounded-3xl blur-2xl"></div>
+          <div class="relative aspect-square rounded-3xl card-enhanced p-8 hover-lift pulse-gentle">
+            <div class="w-full h-full rounded-2xl bg-gradient-to-br from-[var(--paper)]/90 to-white/80 border border-white/60 grid place-items-center relative overflow-hidden">
+              <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(circle at 15% 15%, #000 3px, transparent 3px); background-size: 25px 25px;"></div>
+              <!-- Enhanced needles + yarn scene -->
+              <svg viewBox="0 0 200 200" class="w-4/5 h-4/5">
+                <defs>
+                  <linearGradient id="yarn-enhanced" x1="0" x2="1">
+                    <stop offset="0" stop-color="#f472b6"/>
+                    <stop offset="0.5" stop-color="#ec4899"/>
+                    <stop offset="1" stop-color="#f43f5e"/>
+                  </linearGradient>
+                  <filter id="glow">
+                    <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                    <feMerge> 
+                      <feMergeNode in="coloredBlur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+                <g fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round">
+                  <line x1="60" y1="35" x2="165" y2="145"/>
+                  <line x1="45" y1="45" x2="155" y2="155"/>
+                </g>
+                <g>
+                  <circle cx="95" cy="120" r="40" fill="url(#yarn-enhanced)" opacity="0.95" filter="url(#glow)"/>
+                  <g stroke="rgba(255,255,255,.9)" stroke-width="2.5" fill="none" stroke-linecap="round">
+                    <path d="M65 108c22 0 26 18 52 18"/>
+                    <path d="M63 125c20 0 28 14 44 14"/>
+                    <path d="M75 95c16 2 22 12 38 12"/>
+                  </g>
+                  <path d="M135 145c10 2 16 10 20 14" stroke="#be185d" stroke-width="5" fill="none" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="urunler" class="py-12 sm:py-16 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Öne Çıkan Ürünler</h2>
+          <p class="text-rose-900/80 mt-1">Sevgiyle örüldü. Sıcacık, dayanıklı ve çok şık.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch gap-3">
+          <div class="relative">
+            <input id="searchInput" type="text" placeholder="Ürün ara..." class="input-enhanced w-full sm:w-72 rounded-xl bg-white/80 px-4 py-2.5 pr-10 placeholder:text-rose-400 focus:outline-none" />
+            <svg class="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            <button data-cat="Hepsi" class="filter-chip active whitespace-nowrap rounded-full bg-white text-[var(--brand)] border border-[var(--brand)] px-4 py-2 text-sm font-semibold shadow-sm hover:bg-rose-50 transition">Hepsi</button>
+            <button data-cat="Aksesuar" class="filter-chip whitespace-nowrap rounded-full bg-white/80 px-4 py-2 text-sm border border-rose-200 hover:bg-white transition">Aksesuar</button>
+            <button data-cat="Bebek" class="filter-chip whitespace-nowrap rounded-full bg-white/80 px-4 py-2 text-sm border border-rose-200 hover:bg-white transition">Bebek</button>
+            <button data-cat="Ev" class="filter-chip whitespace-nowrap rounded-full bg-white/80 px-4 py-2 text-sm border border-rose-200 hover:bg-white transition">Ev</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="productGrid" class="mt-8 grid gap-6 sm:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="hakkimizda" class="py-12 sm:py-16 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl card-enhanced p-6 sm:p-10 grid md:grid-cols-3 gap-8 items-center hover-lift">
+        <div class="md:col-span-2">
+          <h3 class="text-2xl font-extrabold">Emekcieller'in hikayesi</h3>
+          <p class="mt-3 text-rose-900/90">
+            Her ilmek bir emek, her ürün bir hikayedir. Küçük atölyemizde sürdürülebilir, kaliteli iplikler seçiyor; sevgiyle örerek uzun yıllar kullanabileceğiniz parçalar üretiyoruz.
+          </p>
+          <ul class="mt-4 space-y-2 text-rose-900/90">
+            <li class="flex items-start gap-2">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">✓</span>
+              Dayanıklı, yumuşacık iplikler
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">✓</span>
+              Kişiye özel ölçü ve renk seçenekleri
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">✓</span>
+              Sevgiyle örülmüş, sınırlı üretim
+            </li>
+          </ul>
+        </div>
+        <div class="relative">
+          <div class="rounded-2xl bg-gradient-to-br from-rose-200 to-amber-200 p-1">
+            <div class="rounded-xl bg-white/80 p-6">
+              <div class="flex items-center gap-4">
+                <div class="h-12 w-12 rounded-full bg-gradient-to-br from-[var(--brand)] to-pink-500 text-white grid place-items-center">
+                  <svg viewBox="0 0 64 64" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                    <path d="M20 40c8 0 12 8 24 8M18 30c10 0 14 12 28 12"/>
+                    <circle cx="28" cy="36" r="16"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-bold">El Emeği Garantisi</div>
+                  <div class="text-sm text-rose-800/80">Her ürün tek tek kontrol edilir.</div>
+                </div>
+              </div>
+              <div class="mt-5 text-sm text-rose-900/80">
+                Soru ve siparişleriniz için aşağıdan bize yazabilirsiniz.
+              </div>
+              <a href="#iletisim" class="mt-4 inline-flex rounded-2xl btn-gradient text-white px-4 py-2 font-semibold">İletişime Geç</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="iletisim" class="py-12 sm:py-16 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="rounded-3xl card-enhanced p-6 sm:p-10 hover-lift">
+          <h3 class="text-2xl font-extrabold">Bize Yazın</h3>
+          <p class="mt-2 text-rose-900/90">Ölçü, renk ve teslimat için sorularınızı iletin. En kısa sürede dönüş yaparız.</p>
+          <form id="contactForm" class="mt-6 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Ad Soyad</label>
+              <input required type="text" class="input-enhanced w-full rounded-xl bg-white/80 px-4 py-2.5 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">E-posta</label>
+              <input required type="email" class="input-enhanced w-full rounded-xl bg-white/80 px-4 py-2.5 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Mesajınız</label>
+              <textarea required rows="4" class="input-enhanced w-full rounded-xl bg-white/80 px-4 py-2.5 focus:outline-none"></textarea>
+            </div>
+            <button class="inline-flex items-center gap-2 rounded-2xl btn-gradient text-white px-6 py-3 font-semibold shadow-lg">
+              Gönder
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+            <div id="contactMsg" class="hidden text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5"></div>
+          </form>
+        </div>
+        <div class="rounded-3xl card-enhanced p-6 sm:p-10 hover-lift">
+          <h3 class="text-2xl font-extrabold">Hızlı Sipariş</h3>
+          <p class="mt-2 text-rose-900/90">Sepete eklediğiniz ürünlerle mesaj atabilirsiniz.</p>
+          <div class="mt-4 space-y-3">
+            <a target="_blank" rel="noopener noreferrer" id="waLink" class="block rounded-xl bg-green-600 text-white px-5 py-3 font-semibold shadow hover:bg-green-700 transition hover-lift">
+              WhatsApp'tan Yaz
+            </a>
+            <a target="_blank" rel="noopener noreferrer" href="https://instagram.com/emekcielleer" class="block rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 text-white px-5 py-3 font-semibold shadow hover:brightness-110 transition hover-lift">
+              Instagram DM
+            </a>
+            <a target="_blank" rel="noopener noreferrer" id="mailLink" class="block rounded-xl bg-rose-600 text-white px-5 py-3 font-semibold shadow hover:bg-rose-700 transition hover-lift">
+              E-posta Gönder
+            </a>
+          </div>
+          <div class="mt-5 text-xs text-rose-900/80">
+            Not: Ödemeler site üzerinden alınmamaktadır. Bu sayfa bir vitrin ve sipariş yönlendirme demotudur.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pt-8 pb-12 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl card-enhanced p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6 hover-lift">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 rounded-2xl bg-gradient-to-br from-[var(--brand)] to-pink-500 text-white items-center justify-center shadow">
+            <svg viewBox="0 0 64 64" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <circle cx="28" cy="36" r="16" />
+              <path d="M14 28c10 0 14 12 28 12M16 38c8 0 14 8 24 8M22 22c6 2 10 8 20 8" />
+            </svg>
+          </span>
+          <div>
+            <div class="font-extrabold text-lg">Emekcieller</div>
+            <div class="text-sm text-rose-900/80">El emeği örgüler • © <span id="year"></span></div>
+          </div>
+        </div>
+        <div class="text-sm text-rose-900/80">
+          <span class="font-semibold">Kargo:</span> 1-2 hafta içinde kargoya verilir. Yoğun dönemlerde süre uzayabilir.
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="#urunler" class="rounded-2xl bg-white/80 px-4 py-2 text-sm border border-rose-200 hover:bg-white transition hover-lift">Ürünler</a>
+          <a href="#iletisim" class="rounded-2xl btn-gradient text-white px-4 py-2 text-sm font-semibold">İletişim</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/30" data-close-cart></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b flex items-center justify-between">
+        <div class="text-lg font-bold">Sepetiniz</div>
+        <button class="rounded-full bg-rose-100 text-rose-700 px-3 py-1.5 hover:bg-rose-200 transition" data-close-cart>Kapat</button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div class="p-5 border-t">
+        <div class="flex items-center justify-between text-sm">
+          <span>Ara Toplam</span>
+          <span id="cartSubtotal" class="font-semibold">₺0</span>
+        </div>
+        <div class="mt-1 text-xs text-rose-900/80">Kargo ücretleri mesajlaşmada netleşir.</div>
+        <div class="mt-4 grid grid-cols-2 gap-3">
+          <button id="checkoutBtn" class="rounded-xl btn-gradient text-white px-4 py-3 font-semibold shadow">Mesajla Sipariş</button>
+          <button id="checkoutPayTRDirect" class="rounded-xl bg-slate-800 text-white px-4 py-3 font-semibold shadow hover:bg-slate-900 transition">PayTR (Demo)</button>
+          <button id="clearCartBtn" class="col-span-2 rounded-xl bg-white px-4 py-3 border border-rose-200 hover:bg-rose-50 transition">Temizle</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout Modal (Demo) -->
+  <div id="checkoutModal" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-black/40" data-close-checkout></div>
+    <div class="absolute inset-0 grid place-items-center p-4">
+      <div class="w-full max-w-lg rounded-2xl bg-white shadow-2xl p-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div class="text-xl font-extrabold">Siparişi Tamamla</div>
+            <div class="text-sm text-rose-900/80 mt-1">Bu bir demo akıştır. Mesajla sipariş verin. PayTR (Demo) ile ödeme simülasyonu yapabilirsiniz.</div>
+          </div>
+          <button class="rounded-full bg-rose-100 text-rose-700 px-3 py-1.5 hover:bg-rose-200 transition" data-close-checkout>Kapat</button>
+        </div>
+        <div class="mt-4 rounded-xl bg-rose-50 border border-rose-100 p-4 text-sm text-rose-900/90">
+          Sepet özetiniz mesaj içine eklenecek. Ödemeyi ve teslimatı sohbetle netleştireceğiz.
+        </div>
+        <div class="mt-5 grid sm:grid-cols-4 gap-3">
+          <button id="checkoutWhatsApp" class="rounded-xl bg-green-600 text-white px-4 py-3 font-semibold hover:bg-green-700 transition hover-lift">WhatsApp</button>
+          <a id="checkoutInstagram" href="https://instagram.com/emekcielleer" target="_blank" rel="noopener noreferrer" class="grid place-items-center rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 text-white font-semibold hover:brightness-110 transition hover-lift">Instagram</a>
+          <button id="checkoutEmail" class="rounded-xl bg-rose-600 text-white px-4 py-3 font-semibold hover:bg-rose-700 transition hover-lift">E‑posta</button>
+          <button id="checkoutPayTR" class="rounded-xl bg-slate-800 text-white px-4 py-3 font-semibold hover:bg-slate-900 transition hover-lift">PayTR (Demo)</button>
+        </div>
+        <div id="paytrPanel" class="mt-5 hidden">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+            <div class="font-semibold">PayTR Ödeme (Demo)</div>
+            <p class="text-xs text-rose-900/80 mt-1">
+              Bu sadece bir önizlemedir. Gerçek PayTR ödemesi için sunucu tarafında güvenli anahtarlarla token üretimi gerekir; Canva Code bunu şu an desteklemiyor.
+            </p>
+            <ol class="mt-3 text-sm list-decimal list-inside space-y-1 text-rose-900/90">
+              <li>Sepet özetinizi kontrol edin.</li>
+              <li>Ödemeyi başlat'a tıklayın.</li>
+              <li>Başarılı/başarısız sonucu simüle edin.</li>
+            </ol>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              <button id="paytrStartBtn" class="rounded-lg bg-slate-800 text-white px-4 py-2 font-semibold hover:bg-slate-900 transition">Ödemeyi Başlat (Demo)</button>
+              <button id="paytrSuccessBtn" class="rounded-lg bg-emerald-600 text-white px-4 py-2 font-semibold opacity-50 pointer-events-none transition">Başarılıyı Simüle Et</button>
+              <button id="paytrFailBtn" class="rounded-lg bg-rose-600 text-white px-4 py-2 font-semibold opacity-50 pointer-events-none transition">Başarısızı Simüle Et</button>
+            </div>
+
+            <div class="mt-4 text-sm">
+              <div id="paytrStatus" class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800">Hazır. "Ödemeyi Başlat" butonuna tıklayın.</div>
+              <div id="paytrResult" class="hidden mt-3 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800">
+                Ödeme başarılı! Sipariş numaranız: <span id="paytrOrderNo" class="font-bold"></span>
+              </div>
+              <div id="paytrError" class="hidden mt-3 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800">
+                Ödeme başarısız oldu. Lütfen tekrar deneyin.
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              <button id="paytrResetBtn" class="rounded-lg bg-white border border-slate-200 px-4 py-2 hover:bg-slate-50 transition">Sıfırla</button>
+              <a href="https://dev.paytr.com" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-white border border-slate-200 px-4 py-2 hover:bg-slate-50 transition">PayTR Dokümanları</a>
+              <button class="rounded-lg bg-emerald-600 text-white px-4 py-2 font-semibold hover:bg-emerald-700 transition" data-close-checkout>Bitir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-black/50" data-close-product></div>
+    <div class="absolute inset-0 overflow-y-auto">
+      <div class="min-h-full flex items-center justify-center p-4">
+        <div class="w-full max-w-4xl rounded-3xl bg-white shadow-2xl overflow-hidden">
+          <div class="grid md:grid-cols-2 gap-0">
+            <!-- Product Image -->
+            <div class="relative bg-gradient-to-br from-rose-100 to-amber-100 p-8">
+              <button class="absolute top-4 right-4 z-10 rounded-full bg-white/90 text-gray-700 p-2 hover:bg-white transition" data-close-product>
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+              </button>
+              <div class="aspect-square rounded-2xl overflow-hidden bg-white/50">
+                <img id="modalProductImage" src="" alt="" class="w-full h-full object-cover" />
+              </div>
+            </div>
+            
+            <!-- Product Info -->
+            <div class="p-8 flex flex-col">
+              <div class="flex-1">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <h2 id="modalProductName" class="text-3xl font-extrabold text-gray-900"></h2>
+                    <div class="mt-2 flex items-center gap-3">
+                      <div id="modalProductRating" class="flex items-center gap-1"></div>
+                      <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-sm font-medium" id="modalProductCategory"></span>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div id="modalProductPrice" class="text-3xl font-extrabold text-[var(--brand)]"></div>
+                    <div class="text-sm text-gray-600">El örmesi</div>
+                  </div>
+                </div>
+                
+                <div class="mt-6">
+                  <h3 class="text-lg font-semibold mb-3">Ürün Açıklaması</h3>
+                  <p class="text-gray-700 leading-relaxed">
+                    Bu özel parça, en kaliteli ipliklerle özenle örülmüştür. Her detayı düşünülerek tasarlanan bu ürün, hem şıklığı hem de rahatlığı bir arada sunar. Uzun yıllar kullanabileceğiniz dayanıklı yapısı ile gardırobunuzun vazgeçilmezi olacak.
+                  </p>
+                </div>
+                
+                <div class="mt-6">
+                  <h4 class="text-sm font-semibold mb-3">Beden/Ölçü</h4>
+                  <select id="modalSizeSelect" class="input-enhanced w-full rounded-xl bg-gray-50 px-3 py-2 focus:outline-none">
+                  </select>
+                </div>
+                
+                <div class="mt-6">
+                  <h4 class="text-sm font-semibold mb-3">Adet</h4>
+                  <div class="flex items-center rounded-xl bg-gray-50 border border-gray-200 overflow-hidden w-32">
+                    <button id="modalQtyMinus" class="px-3 py-2 hover:bg-gray-100 transition">−</button>
+                    <input id="modalQtyInput" type="number" min="1" value="1" class="w-full text-center py-2 bg-transparent focus:outline-none" />
+                    <button id="modalQtyPlus" class="px-3 py-2 hover:bg-gray-100 transition">+</button>
+                  </div>
+                </div>
+                
+                <!-- Reviews Section -->
+                <div class="mt-8">
+                  <h4 class="text-lg font-semibold mb-4">Müşteri Yorumları</h4>
+                  
+                  <!-- Add Review Form -->
+                  <div class="mb-6 p-4 rounded-xl bg-gray-50 border border-gray-200">
+                    <h5 class="font-semibold mb-3">Yorum Ekle</h5>
+                    <div class="space-y-3">
+                      <div>
+                        <label class="block text-sm font-medium mb-1">Puanınız</label>
+                        <div class="flex items-center gap-1" id="reviewStars">
+                          <button class="star-btn text-2xl text-gray-300 hover:text-amber-400 transition" data-rating="1">★</button>
+                          <button class="star-btn text-2xl text-gray-300 hover:text-amber-400 transition" data-rating="2">★</button>
+                          <button class="star-btn text-2xl text-gray-300 hover:text-amber-400 transition" data-rating="3">★</button>
+                          <button class="star-btn text-2xl text-gray-300 hover:text-amber-400 transition" data-rating="4">★</button>
+                          <button class="star-btn text-2xl text-gray-300 hover:text-amber-400 transition" data-rating="5">★</button>
+                        </div>
+                      </div>
+                      <div>
+                        <label class="block text-sm font-medium mb-1">Yorumunuz</label>
+                        <textarea id="reviewComment" rows="3" class="input-enhanced w-full rounded-xl bg-white px-3 py-2 focus:outline-none" placeholder="Ürün hakkındaki düşüncelerinizi paylaşın..."></textarea>
+                      </div>
+                      <button id="submitReview" class="rounded-xl bg-[var(--brand)] text-white px-4 py-2 font-semibold hover:bg-[var(--brand-dark)] transition">
+                        Yorum Ekle
+                      </button>
+                    </div>
+                  </div>
+                  
+                  <!-- Reviews List -->
+                  <div id="reviewsList" class="space-y-4 max-h-64 overflow-y-auto">
+                  </div>
+                </div>
+              </div>
+              
+              <div class="mt-8 pt-6 border-t border-gray-200">
+                <button id="modalAddToCart" class="w-full rounded-xl btn-gradient text-white px-6 py-4 text-lg font-semibold shadow-lg">
+                  Sepete Ekle
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profileModal" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-black/40" data-close-profile></div>
+    <div class="absolute inset-0 grid place-items-center p-4">
+      <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl p-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div class="text-xl font-extrabold">Profil Bilgileri</div>
+            <div class="text-sm text-rose-900/80 mt-1">Sipariş için gerekli bilgilerinizi girin</div>
+          </div>
+          <button class="rounded-full bg-rose-100 text-rose-700 px-3 py-1.5 hover:bg-rose-200 transition" data-close-profile>Kapat</button>
+        </div>
+        
+        <div class="mt-6">
+          <div id="profileLoginSection" class="space-y-4">
+            <button id="googleLoginBtn" class="w-full flex items-center justify-center gap-3 rounded-xl bg-white border-2 border-gray-200 px-4 py-3 font-semibold hover:bg-gray-50 transition">
+              <svg class="h-5 w-5" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              </svg>
+              Google ile Giriş Yap
+            </button>
+            
+            <div class="text-center text-sm text-gray-500">veya</div>
+            
+            <button id="manualEntryBtn" class="w-full rounded-xl bg-[var(--brand)] text-white px-4 py-3 font-semibold hover:bg-[var(--brand-dark)] transition">
+              Manuel Bilgi Girişi
+            </button>
+          </div>
+          
+          <form id="profileForm" class="hidden space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Ad Soyad *</label>
+              <input id="profileName" required type="text" class="input-enhanced w-full rounded-xl bg-gray-50 px-4 py-2.5 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">E-posta *</label>
+              <input id="profileEmail" required type="email" class="input-enhanced w-full rounded-xl bg-gray-50 px-4 py-2.5 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Telefon *</label>
+              <input id="profilePhone" required type="tel" class="input-enhanced w-full rounded-xl bg-gray-50 px-4 py-2.5 focus:outline-none" placeholder="05XX XXX XX XX" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Adres *</label>
+              <textarea id="profileAddress" required rows="3" class="input-enhanced w-full rounded-xl bg-gray-50 px-4 py-2.5 focus:outline-none" placeholder="Tam adresinizi yazın..."></textarea>
+            </div>
+            <div class="flex gap-3">
+              <button type="submit" class="flex-1 rounded-xl bg-[var(--brand)] text-white px-4 py-3 font-semibold hover:bg-[var(--brand-dark)] transition">
+                Kaydet
+              </button>
+              <button type="button" id="clearProfileBtn" class="rounded-xl bg-gray-200 text-gray-700 px-4 py-3 font-semibold hover:bg-gray-300 transition">
+                Temizle
+              </button>
+            </div>
+          </form>
+          
+          <div id="profileDisplay" class="hidden space-y-3">
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4">
+              <div class="font-semibold text-emerald-800 mb-2">Kayıtlı Bilgileriniz</div>
+              <div id="profileInfo" class="text-sm text-emerald-700 space-y-1"></div>
+            </div>
+            <button id="editProfileBtn" class="w-full rounded-xl bg-[var(--brand)] text-white px-4 py-3 font-semibold hover:bg-[var(--brand-dark)] transition">
+              Bilgileri Düzenle
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] hidden">
+    <div class="rounded-2xl bg-emerald-600 text-white px-6 py-3 shadow-xl">Teşekkürler! Mesajınızı aldık.</div>
+  </div>
+
+  <script>
+    // Utility
+    const tl = (n) => "₺" + n.toLocaleString('tr-TR');
+
+    // Sample products
+    const PRODUCTS = [
+      {
+        id: 'bere',
+        name: 'Pofuduk Bere',
+        price: 199,
+        category: 'Aksesuar',
+        rating: 4.8,
+        colors: [
+          { name: 'Gül Kurusu', hex: '#e85d75' },
+          { name: 'Krem', hex: '#fef3c7' },
+          { name: 'Koyu Mavi', hex: '#1e40af' },
+        ],
+        sizes: ['Standart'],
+        icon: 'hat'
+      },
+      {
+        id: 'atki',
+        name: 'Sıcak Atkı',
+        price: 249,
+        category: 'Aksesuar',
+        rating: 4.7,
+        colors: [
+          { name: 'Tarçın', hex: '#b45309' },
+          { name: 'Kül Pembe', hex: '#fca5a5' },
+          { name: 'Orman', hex: '#065f46' },
+        ],
+        sizes: ['Standart'],
+        icon: 'scarf'
+      },
+      {
+        id: 'hirka',
+        name: 'Oversize Hırka',
+        price: 799,
+        category: 'Aksesuar',
+        rating: 4.8,
+        colors: [
+          { name: 'Kiremit', hex: '#b91c1c' },
+          { name: 'Füme', hex: '#374151' },
+          { name: 'Krem', hex: '#fef3c7' },
+        ],
+        sizes: ['S', 'M', 'L'],
+        icon: 'cardigan'
+      },
+      {
+        id: 'canta1',
+        name: 'Örgü Çanta - Klasik',
+        price: 449,
+        category: 'Aksesuar',
+        rating: 4.9,
+        colors: [
+          { name: 'Doğal Bej', hex: '#f5f5dc' },
+          { name: 'Kahverengi', hex: '#8b4513' },
+          { name: 'Krem', hex: '#fef3c7' },
+        ],
+        sizes: ['Standart'],
+        icon: 'bag'
+      },
+      {
+        id: 'canta2',
+        name: 'Örgü Çanta - Modern',
+        price: 399,
+        category: 'Aksesuar',
+        rating: 4.8,
+        colors: [
+          { name: 'Beyaz', hex: '#ffffff' },
+          { name: 'Gri', hex: '#9ca3af' },
+          { name: 'Siyah', hex: '#1f2937' },
+        ],
+        sizes: ['Standart'],
+        icon: 'bag'
+      },
+
+    ];
+
+    // Product images (matching each product perfectly)
+    const ProductImages = {
+      bere: 'https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=400&h=400&fit=crop&crop=center', // Knitted beanie
+      atki: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIece3Q3Bowv5c8_7o0I8Xw1sqEpXehDKTxjukRjTc5rUYvPxjVg&s&ec=73053463', // Knitted scarf
+      hirka: 'https://static.ticimax.cloud/5334/uploads/urunresimleri/buyuk/madmext-lacivert-orgulu-hirka-9053-0c-4b8.jpg', // Navy knitted cardigan
+      canta1: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeGrJ7tRjr3eA_4XeYeSB02_Y4SR57hZcDkecpczZ7sR_IPShZ9A&s&ec=73053463', // Classic knitted bag
+      canta2: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4XfNGL-HZbWgT7BzpoDt6wwFjoxXFWv0CuRTq2UO0YUGwKaBcjg&s&ec=73053463', // Modern knitted bag
+
+    };
+
+    const productGrid = document.getElementById('productGrid');
+    const searchInput = document.getElementById('searchInput');
+    const filterChips = Array.from(document.querySelectorAll('.filter-chip'));
+
+    // Cart state
+    let cart = [];
+    
+    // Profile state
+    let userProfile = JSON.parse(localStorage.getItem('emekcieller_profile') || 'null');
+
+    // Render products
+    function renderProducts(list) {
+      productGrid.innerHTML = '';
+      list.forEach(p => {
+        const card = document.createElement('div');
+        card.className = "fade-in rounded-3xl card-enhanced overflow-hidden grid grid-rows-[auto,1fr,auto] hover-lift group";
+
+        const ratingStars = getStars(p.rating);
+
+        const colorsHtml = '';
+
+        const sizesHtml = p.sizes.map(s => `<option value="${s}">${s}</option>`).join('');
+
+        card.innerHTML = `
+          <div class="p-5 pb-0">
+            <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-rose-100 to-amber-100 group-hover:scale-105 transition-transform duration-300 relative cursor-pointer" data-product-detail="${p.id}">
+              <img src="${ProductImages[p.id]}" alt="${p.name}" class="w-full h-48 object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="w-full h-48 bg-gradient-to-br from-rose-200 to-amber-200 flex items-center justify-center text-rose-700 font-semibold hidden">
+                📷 ${p.name}
+              </div>
+              <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 rounded-full p-2">
+                  <svg class="h-6 w-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-5 pt-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h4 class="text-lg font-extrabold group-hover:text-[var(--brand)] transition-colors">${p.name}</h4>
+                <div class="mt-1 flex items-center gap-2 text-sm text-rose-900/80">
+                  <span class="inline-flex">${ratingStars}</span>
+                  <span>${p.rating.toFixed(1)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs">${p.category}</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-[var(--brand)] font-extrabold text-xl">${tl(p.price)}</div>
+                <div class="text-xs text-rose-900/70">El örmesi</div>
+              </div>
+            </div>
+
+
+
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div>
+                <div class="text-sm font-semibold mb-2">Beden/Ölçü</div>
+                <select class="input-enhanced w-full rounded-xl bg-white px-3 py-2 focus:outline-none">
+                  ${sizesHtml}
+                </select>
+              </div>
+              <div>
+                <div class="text-sm font-semibold mb-2">Adet</div>
+                <div class="flex items-center rounded-xl bg-white border border-rose-200 overflow-hidden">
+                  <button class="qty minus px-3 py-2 hover:bg-rose-50 transition">−</button>
+                  <input type="number" min="1" value="1" class="qty input w-full text-center py-2 focus:outline-none" />
+                  <button class="qty plus px-3 py-2 hover:bg-rose-50 transition">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <button class="addBtn w-full rounded-xl btn-gradient text-white px-4 py-3 font-semibold shadow-lg">Sepete Ekle</button>
+          </div>
+        `;
+
+        // Interactions
+        let selectedColor = 'Standart';
+
+        const sizeSelect = card.querySelector('select');
+        const minus = card.querySelector('.qty.minus');
+        const plus = card.querySelector('.qty.plus');
+        const qtyInput = card.querySelector('.qty.input');
+
+        minus.addEventListener('click', ()=> {
+          const v = Math.max(1, parseInt(qtyInput.value || 1) - 1);
+          qtyInput.value = v;
+        });
+        plus.addEventListener('click', ()=> {
+          const v = Math.max(1, parseInt(qtyInput.value || 1) + 1);
+          qtyInput.value = v;
+        });
+
+        const addBtn = card.querySelector('.addBtn');
+        addBtn.addEventListener('click', ()=>{
+          const size = sizeSelect.value;
+          const qty = Math.max(1, parseInt(qtyInput.value || 1));
+          addToCart({
+            productId: p.id,
+            name: p.name,
+            price: p.price,
+            color: selectedColor,
+            size,
+            quantity: qty
+          });
+          openCart();
+        });
+
+        // Product detail click handler
+        const productImage = card.querySelector('[data-product-detail]');
+        productImage.addEventListener('click', () => {
+          openProductModal(p);
+        });
+
+        productGrid.appendChild(card);
+      });
+    }
+
+    function getStars(rating) {
+      const full = Math.floor(rating);
+      const half = rating - full >= 0.5 ? 1 : 0;
+      let s = '';
+      for (let i=0;i<full;i++){
+        s += `<svg viewBox="0 0 20 20" class="h-4 w-4 text-amber-500" fill="currentColor"><polygon points="10,1 12.9,7 20,7.6 14.5,12 16.3,19 10,15.5 3.7,19 5.5,12 0,7.6 7.1,7"/></svg>`;
+      }
+      if (half) {
+        s += `<svg viewBox="0 0 20 20" class="h-4 w-4 text-amber-400" fill="currentColor"><defs><linearGradient id="half"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="transparent"/></linearGradient></defs><polygon points="10,1 12.9,7 20,7.6 14.5,12 16.3,19 10,15.5 3.7,19 5.5,12 0,7.6 7.1,7" fill="url(#half)"/></svg>`;
+      }
+      for (let i=full+half; i<5; i++){
+        s += `<svg viewBox="0 0 20 20" class="h-4 w-4 text-rose-200" fill="currentColor"><polygon points="10,1 12.9,7 20,7.6 14.5,12 16.3,19 10,15.5 3.7,19 5.5,12 0,7.6 7.1,7"/></svg>`;
+      }
+      return s;
+    }
+
+    // Filtering
+    function applyFilters() {
+      const q = (searchInput.value || '').toLowerCase().trim();
+      const activeCatBtn = filterChips.find(c => c.classList.contains('active'));
+      const cat = activeCatBtn ? activeCatBtn.dataset.cat : 'Hepsi';
+      const filtered = PRODUCTS.filter(p => {
+        const matchText = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        const matchCat = cat === 'Hepsi' ? true : p.category === cat;
+        return matchText && matchCat;
+      });
+      renderProducts(filtered);
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    filterChips.forEach(ch=>{
+      ch.addEventListener('click', ()=>{
+        filterChips.forEach(b=> b.classList.remove('active', 'text-[var(--brand)]','border-[var(--brand)]'));
+        ch.classList.add('active','text-[var(--brand)]','border-[var(--brand)]');
+        applyFilters();
+      });
+    });
+
+    // Cart logic
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartItems = document.getElementById('cartItems');
+    const cartSubtotal = document.getElementById('cartSubtotal');
+    const cartCount = document.getElementById('cartCount');
+    const openCartBtn = document.getElementById('openCartBtn');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    function lineKey(item){
+      return `${item.productId}__${item.color}__${item.size}`;
+    }
+
+    function addToCart(item){
+      const key = lineKey(item);
+      const found = cart.find(l => l.key === key);
+      if(found){
+        found.quantity += item.quantity;
+      } else {
+        cart.push({ ...item, key });
+      }
+      renderCart();
+    }
+
+    function removeFromCart(key){
+      cart = cart.filter(l => l.key !== key);
+      renderCart();
+    }
+
+    function setQuantity(key, qty){
+      const line = cart.find(l => l.key === key);
+      if(!line) return;
+      line.quantity = Math.max(1, qty);
+      renderCart();
+    }
+
+    function calcSubtotal(){
+      return cart.reduce((sum, l)=> sum + l.price * l.quantity, 0);
+    }
+
+    function renderCart(){
+      cartItems.innerHTML = '';
+      if(cart.length === 0){
+        cartItems.innerHTML = `<div class="text-center text-rose-900/80">
+            Sepetiniz boş. Ürünlere göz atın ve favorilerinizi ekleyin.
+          </div>`;
+      } else {
+        cart.forEach(l=>{
+          const row = document.createElement('div');
+          row.className = "rounded-xl border border-rose-100 bg-white p-4 flex items-center gap-4 hover-lift";
+          row.innerHTML = `
+            <div class="h-14 w-14 rounded-lg bg-gradient-to-br from-rose-100 to-amber-100 overflow-hidden relative">
+              <img src="${ProductImages[l.productId]}" alt="${l.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="w-full h-full bg-gradient-to-br from-rose-200 to-amber-200 items-center justify-center text-xs font-semibold text-rose-700 hidden">
+                ${l.size}
+              </div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-semibold truncate">${l.name}</div>
+                <div class="font-bold text-[var(--brand)]">${tl(l.price)}</div>
+              </div>
+              <div class="mt-1 text-xs text-rose-900/80">
+                <span>Beden: ${l.size}</span>
+              </div>
+              <div class="mt-3 flex items-center justify-between">
+                <div class="flex items-center rounded-lg border border-rose-200 overflow-hidden">
+                  <button class="px-2 py-1 hover:bg-rose-50 transition" data-act="dec">−</button>
+                  <input type="number" min="1" value="${l.quantity}" class="w-12 text-center py-1 focus:outline-none" />
+                  <button class="px-2 py-1 hover:bg-rose-50 transition" data-act="inc">+</button>
+                </div>
+                <button class="text-rose-700 hover:text-rose-900 transition" data-act="remove">Kaldır</button>
+              </div>
+            </div>
+          `;
+
+          const input = row.querySelector('input[type="number"]');
+          const dec = row.querySelector('[data-act="dec"]');
+          const inc = row.querySelector('[data-act="inc"]');
+          const del = row.querySelector('[data-act="remove"]');
+
+          input.addEventListener('change', ()=> setQuantity(l.key, parseInt(input.value || 1)));
+          dec.addEventListener('click', ()=> setQuantity(l.key, (parseInt(input.value||1) - 1)));
+          inc.addEventListener('click', ()=> setQuantity(l.key, (parseInt(input.value||1) + 1)));
+          del.addEventListener('click', ()=> removeFromCart(l.key));
+
+          cartItems.appendChild(row);
+        });
+      }
+      const subtotal = calcSubtotal();
+      cartSubtotal.textContent = tl(subtotal);
+      cartCount.textContent = cart.reduce((s,l)=> s + l.quantity, 0);
+      updateQuickLinksMessage();
+    }
+
+    function openCart(){ cartOverlay.classList.remove('hidden'); }
+    function closeCart(){ cartOverlay.classList.add('hidden'); }
+
+    openCartBtn.addEventListener('click', openCart);
+    cartOverlay.addEventListener('click', (e)=> {
+      if(e.target.hasAttribute('data-close-cart')) closeCart();
+    });
+    clearCartBtn.addEventListener('click', ()=> { cart = []; renderCart(); });
+
+    // Checkout modal (demo)
+    const checkoutModal = document.getElementById('checkoutModal');
+    function openCheckout(){ checkoutModal.classList.remove('hidden'); }
+    function closeCheckout(){ checkoutModal.classList.add('hidden'); }
+
+    checkoutModal.addEventListener('click', (e)=> {
+      if(e.target.hasAttribute('data-close-checkout')) closeCheckout();
+    });
+    checkoutBtn.addEventListener('click', openCheckout);
+
+    // PayTR direct from cart
+    const checkoutPayTRDirect = document.getElementById('checkoutPayTRDirect');
+    checkoutPayTRDirect?.addEventListener('click', ()=>{
+      openCheckout();
+      document.getElementById('checkoutPayTR')?.click();
+      const panel = document.getElementById('paytrPanel');
+      panel?.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+
+    // PayTR demo interactions
+    const checkoutPayTR = document.getElementById('checkoutPayTR');
+    const paytrPanel = document.getElementById('paytrPanel');
+    const paytrStartBtn = document.getElementById('paytrStartBtn');
+    const paytrSuccessBtn = document.getElementById('paytrSuccessBtn');
+    const paytrFailBtn = document.getElementById('paytrFailBtn');
+    const paytrResetBtn = document.getElementById('paytrResetBtn');
+    const paytrStatus = document.getElementById('paytrStatus');
+    const paytrResult = document.getElementById('paytrResult');
+    const paytrError = document.getElementById('paytrError');
+    const paytrOrderNo = document.getElementById('paytrOrderNo');
+
+    checkoutPayTR?.addEventListener('click', ()=>{
+      paytrPanel.classList.remove('hidden');
+      paytrStatus.textContent = 'Sepet tutarı: ' + tl(calcSubtotal()) + ' • Hazır.';
+      paytrSuccessBtn.classList.add('opacity-50','pointer-events-none');
+      paytrFailBtn.classList.add('opacity-50','pointer-events-none');
+      paytrResult.classList.add('hidden');
+      paytrError.classList.add('hidden');
+    });
+
+    paytrStartBtn?.addEventListener('click', ()=>{
+      if(cart.length===0){
+        paytrStatus.textContent = 'Sepet boş. Lütfen ürün ekleyin.';
+        return;
+      }
+      paytrStatus.textContent = 'Ödeme başlatılıyor (demo)...';
+      // Simüle yükleniyor
+      setTimeout(()=>{
+        paytrStatus.textContent = 'Ödeme bağlantısı hazır. Sonucu simüle edebilirsiniz.';
+        paytrSuccessBtn.classList.remove('opacity-50','pointer-events-none');
+        paytrFailBtn.classList.remove('opacity-50','pointer-events-none');
+      }, 900);
+    });
+
+    paytrSuccessBtn?.addEventListener('click', ()=>{
+      paytrResult.classList.remove('hidden');
+      paytrError.classList.add('hidden');
+      paytrOrderNo.textContent = 'EMK-' + Math.floor(100000 + Math.random()*900000);
+      paytrStatus.textContent = 'Ödeme başarılı (demo). Sipariş oluşturuldu!';
+    });
+
+    paytrFailBtn?.addEventListener('click', ()=>{
+      paytrError.classList.remove('hidden');
+      paytrResult.classList.add('hidden');
+      paytrStatus.textContent = 'Ödeme başarısız (demo). Tekrar deneyin veya farklı yöntem seçin.';
+    });
+
+    paytrResetBtn?.addEventListener('click', ()=>{
+      paytrPanel.classList.add('hidden');
+      paytrResult.classList.add('hidden');
+      paytrError.classList.add('hidden');
+      paytrStatus.textContent = 'Hazır. "Ödemeyi Başlat" butonuna tıklayın.';
+      paytrSuccessBtn.classList.add('opacity-50','pointer-events-none');
+      paytrFailBtn.classList.add('opacity-50','pointer-events-none');
+    });
+
+    // Build message for external channels
+    function cartSummaryText(){
+      if(!userProfile) {
+        return 'Merhaba, Emekcieller ürünleri hakkında bilgi almak istiyorum. Lütfen önce profil bilgilerinizi doldurun.';
+      }
+      
+      if(cart.length===0) {
+        return `Merhaba, Emekcieller ürünleri hakkında bilgi almak istiyorum.%0A%0AMüşteri Bilgileri:%0A• Ad Soyad: ${userProfile.name}%0A• Telefon: ${userProfile.phone}%0A• E-posta: ${userProfile.email}%0A• Adres: ${userProfile.address}`;
+      }
+      
+      let lines = [`Merhaba, Emekcieller'den sipariş vermek istiyorum.`, ''];
+      lines.push('SİPARİŞ DETAYLARI:');
+      lines = lines.concat(cart.map(l => `• ${l.name} (${l.size}) x${l.quantity} = ${tl(l.price*l.quantity)}`));
+      lines.push(`Toplam: ${tl(calcSubtotal())}`);
+      lines.push('');
+      lines.push('MÜŞTERİ BİLGİLERİ:');
+      lines.push(`• Ad Soyad: ${userProfile.name}`);
+      lines.push(`• Telefon: ${userProfile.phone}`);
+      lines.push(`• E-posta: ${userProfile.email}`);
+      lines.push(`• Teslimat Adresi: ${userProfile.address}`);
+      lines.push('');
+      lines.push('KARGO BİLGİSİ:');
+      lines.push('• Kargo ücreti tarafımca karşılanacaktır');
+      lines.push('• Teslimat süresi: 1-2 hafta');
+      
+      return encodeURIComponent(lines.join('\n'));
+    }
+
+    function updateQuickLinksMessage(){
+      const waLink = document.getElementById('waLink');
+      const mailLink = document.getElementById('mailLink');
+      const message = cartSummaryText();
+      const phone = '905530020625';
+      waLink?.setAttribute('href', `whatsapp://send?phone=${phone}&text=${message}`);
+      mailLink?.setAttribute('href', `mailto:gokmenelif12@gmail.com?subject=Sipariş&body=${message}`);
+    }
+
+    // Checkout actions
+    document.getElementById('checkoutWhatsApp').addEventListener('click', ()=>{
+      if(!userProfile) {
+        alert('Lütfen önce profil bilgilerinizi doldurun.');
+        openProfile();
+        return;
+      }
+      const phone = '905530020625';
+      const msg = cartSummaryText();
+      window.open(`whatsapp://send?phone=${phone}&text=${msg}`, '_blank');
+    });
+    document.getElementById('checkoutEmail').addEventListener('click', ()=>{
+      if(!userProfile) {
+        alert('Lütfen önce profil bilgilerinizi doldurun.');
+        openProfile();
+        return;
+      }
+      const msg = cartSummaryText();
+      window.open(`mailto:gokmenelif12@gmail.com?subject=Sipariş&body=${msg}`, '_blank');
+    });
+
+    // Contact form with email sending
+    const contactForm = document.getElementById('contactForm');
+    const contactMsg = document.getElementById('contactMsg');
+    contactForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      
+      // Form verilerini al
+      const formData = new FormData(contactForm);
+      const name = contactForm.querySelector('input[type="text"]').value;
+      const email = contactForm.querySelector('input[type="email"]').value;
+      const message = contactForm.querySelector('textarea').value;
+      
+      // E-posta gönderme simülasyonu
+      contactMsg.textContent = 'Mesajınız gönderiliyor...';
+      contactMsg.className = 'text-blue-700 bg-blue-50 border border-blue-200 rounded-xl px-4 py-2.5';
+      contactMsg.classList.remove('hidden');
+      
+      // Gerçek e-posta gönderimi için mailto kullan
+      const emailSubject = encodeURIComponent('İletişim Formu - ' + name);
+      const emailBody = encodeURIComponent(`
+Ad Soyad: ${name}
+E-posta: ${email}
+
+Mesaj:
+${message}
+
+---
+Bu mesaj Emekcieller web sitesi iletişim formundan gönderilmiştir.
+      `);
+      
+      // E-posta istemcisini aç
+      window.open(`mailto:gokmenelif12@gmail.com?subject=${emailSubject}&body=${emailBody}`, '_blank');
+      
+      setTimeout(() => {
+        contactMsg.textContent = 'Teşekkürler! E-posta istemciniz açıldı. Mesajınızı göndermek için "Gönder" butonuna tıklayın.';
+        contactMsg.className = 'text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5';
+        showToast();
+        contactForm.reset();
+      }, 1000);
+    });
+
+    // Toast
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(){
+      clearTimeout(toastTimer);
+      toast.classList.remove('hidden');
+      toastTimer = setTimeout(()=> toast.classList.add('hidden'), 2200);
+    }
+
+    // Rating/Review System
+    let reviews = JSON.parse(localStorage.getItem('emekcieller_reviews') || '{}');
+    
+    function saveReview(productId, rating, comment) {
+      if (!reviews[productId]) reviews[productId] = [];
+      reviews[productId].push({
+        rating: rating,
+        comment: comment,
+        date: new Date().toISOString(),
+        id: Date.now()
+      });
+      localStorage.setItem('emekcieller_reviews', JSON.stringify(reviews));
+      updateProductRating(productId);
+    }
+    
+    function updateProductRating(productId) {
+      const productReviews = reviews[productId] || [];
+      if (productReviews.length > 0) {
+        const avgRating = productReviews.reduce((sum, r) => sum + r.rating, 0) / productReviews.length;
+        const product = PRODUCTS.find(p => p.id === productId);
+        if (product) {
+          product.rating = Math.round(avgRating * 10) / 10;
+        }
+      }
+    }
+    
+    // Load saved reviews on init
+    Object.keys(reviews).forEach(productId => {
+      updateProductRating(productId);
+    });
+
+    // Product Modal Functions
+    const productModal = document.getElementById('productModal');
+    let currentProduct = null;
+    let selectedModalColor = '';
+    let selectedModalRating = 0;
+
+    function openProductModal(product) {
+      currentProduct = product;
+      selectedModalColor = 'Standart';
+      
+      // Set product info
+      document.getElementById('modalProductImage').src = ProductImages[product.id];
+      document.getElementById('modalProductName').textContent = product.name;
+      document.getElementById('modalProductPrice').textContent = tl(product.price);
+      document.getElementById('modalProductCategory').textContent = product.category;
+      document.getElementById('modalProductRating').innerHTML = getStars(product.rating) + ` <span class="ml-1 text-sm text-gray-600">${product.rating.toFixed(1)}</span>`;
+      
+
+      
+      // Set size options
+      const sizeSelect = document.getElementById('modalSizeSelect');
+      sizeSelect.innerHTML = product.sizes.map(s => `<option value="${s}">${s}</option>`).join('');
+      
+      // Reset quantity
+      document.getElementById('modalQtyInput').value = 1;
+      
+      // Load reviews
+      loadProductReviews(product.id);
+      
+      productModal.classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      productModal.classList.add('hidden');
+      currentProduct = null;
+      selectedModalRating = 0;
+      resetReviewStars();
+    }
+
+    function loadProductReviews(productId) {
+      const productReviews = reviews[productId] || [];
+      const reviewsList = document.getElementById('reviewsList');
+      
+      if (productReviews.length === 0) {
+        reviewsList.innerHTML = '<div class="text-center text-gray-500 py-4">Henüz yorum yapılmamış. İlk yorumu siz yapın!</div>';
+        return;
+      }
+      
+      reviewsList.innerHTML = productReviews.map(review => `
+        <div class="p-4 rounded-xl bg-white border border-gray-200">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="flex items-center">
+              ${getStars(review.rating)}
+            </div>
+            <span class="text-sm text-gray-500">${new Date(review.date).toLocaleDateString('tr-TR')}</span>
+          </div>
+          <p class="text-gray-700">${review.comment}</p>
+        </div>
+      `).join('');
+    }
+
+    function resetReviewStars() {
+      const stars = document.querySelectorAll('.star-btn');
+      stars.forEach(star => {
+        star.classList.remove('text-amber-400');
+        star.classList.add('text-gray-300');
+      });
+    }
+
+    // Modal event listeners
+    productModal.addEventListener('click', (e) => {
+      if (e.target.hasAttribute('data-close-product')) {
+        closeProductModal();
+      }
+    });
+
+
+
+    // Modal quantity controls
+    document.getElementById('modalQtyMinus').addEventListener('click', () => {
+      const input = document.getElementById('modalQtyInput');
+      const value = Math.max(1, parseInt(input.value || 1) - 1);
+      input.value = value;
+    });
+
+    document.getElementById('modalQtyPlus').addEventListener('click', () => {
+      const input = document.getElementById('modalQtyInput');
+      const value = Math.max(1, parseInt(input.value || 1) + 1);
+      input.value = value;
+    });
+
+    // Modal add to cart
+    document.getElementById('modalAddToCart').addEventListener('click', () => {
+      if (!currentProduct) return;
+      
+      const size = document.getElementById('modalSizeSelect').value;
+      const qty = Math.max(1, parseInt(document.getElementById('modalQtyInput').value || 1));
+      
+      addToCart({
+        productId: currentProduct.id,
+        name: currentProduct.name,
+        price: currentProduct.price,
+        color: selectedModalColor,
+        size,
+        quantity: qty
+      });
+      
+      closeProductModal();
+      openCart();
+    });
+
+    // Review star selection
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('star-btn')) {
+        selectedModalRating = parseInt(e.target.getAttribute('data-rating'));
+        const stars = document.querySelectorAll('.star-btn');
+        stars.forEach((star, index) => {
+          if (index < selectedModalRating) {
+            star.classList.remove('text-gray-300');
+            star.classList.add('text-amber-400');
+          } else {
+            star.classList.remove('text-amber-400');
+            star.classList.add('text-gray-300');
+          }
+        });
+      }
+    });
+
+    // Submit review
+    document.getElementById('submitReview').addEventListener('click', () => {
+      if (!currentProduct || selectedModalRating === 0) {
+        alert('Lütfen bir puan seçin.');
+        return;
+      }
+      
+      const comment = document.getElementById('reviewComment').value.trim();
+      if (!comment) {
+        alert('Lütfen bir yorum yazın.');
+        return;
+      }
+      
+      saveReview(currentProduct.id, selectedModalRating, comment);
+      document.getElementById('reviewComment').value = '';
+      selectedModalRating = 0;
+      resetReviewStars();
+      loadProductReviews(currentProduct.id);
+      
+      // Update product rating in the grid
+      renderProducts(PRODUCTS.filter(p => {
+        const q = (searchInput.value || '').toLowerCase().trim();
+        const activeCatBtn = filterChips.find(c => c.classList.contains('active'));
+        const cat = activeCatBtn ? activeCatBtn.dataset.cat : 'Hepsi';
+        const matchText = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        const matchCat = cat === 'Hepsi' ? true : p.category === cat;
+        return matchText && matchCat;
+      }));
+      
+      // Update modal rating display
+      document.getElementById('modalProductRating').innerHTML = getStars(currentProduct.rating) + ` <span class="ml-1 text-sm text-gray-600">${currentProduct.rating.toFixed(1)}</span>`;
+      
+      showToast();
+    });
+
+    // Profile functions
+    const profileModal = document.getElementById('profileModal');
+    const profileBtn = document.getElementById('profileBtn');
+    const profileLoginSection = document.getElementById('profileLoginSection');
+    const profileForm = document.getElementById('profileForm');
+    const profileDisplay = document.getElementById('profileDisplay');
+    const profileInfo = document.getElementById('profileInfo');
+    
+    function openProfile() {
+      profileModal.classList.remove('hidden');
+      updateProfileView();
+    }
+    
+    function closeProfile() {
+      profileModal.classList.add('hidden');
+    }
+    
+    function updateProfileView() {
+      if (userProfile) {
+        profileLoginSection.classList.add('hidden');
+        profileForm.classList.add('hidden');
+        profileDisplay.classList.remove('hidden');
+        
+        profileInfo.innerHTML = `
+          <div><strong>Ad Soyad:</strong> ${userProfile.name}</div>
+          <div><strong>E-posta:</strong> ${userProfile.email}</div>
+          <div><strong>Telefon:</strong> ${userProfile.phone}</div>
+          <div><strong>Adres:</strong> ${userProfile.address}</div>
+        `;
+      } else {
+        profileLoginSection.classList.remove('hidden');
+        profileForm.classList.add('hidden');
+        profileDisplay.classList.add('hidden');
+      }
+    }
+    
+    function saveProfile(data) {
+      userProfile = data;
+      localStorage.setItem('emekcieller_profile', JSON.stringify(userProfile));
+      updateProfileView();
+      showToast();
+    }
+    
+    // Profile event listeners
+    profileBtn.addEventListener('click', openProfile);
+    
+    profileModal.addEventListener('click', (e) => {
+      if (e.target.hasAttribute('data-close-profile')) {
+        closeProfile();
+      }
+    });
+    
+    document.getElementById('googleLoginBtn').addEventListener('click', () => {
+      // Simulate Google login
+      const mockGoogleData = {
+        name: 'Google Kullanıcısı',
+        email: 'user@gmail.com',
+        phone: '',
+        address: ''
+      };
+      
+      // Fill form with Google data
+      document.getElementById('profileName').value = mockGoogleData.name;
+      document.getElementById('profileEmail').value = mockGoogleData.email;
+      
+      profileLoginSection.classList.add('hidden');
+      profileForm.classList.remove('hidden');
+      
+      alert('Google ile giriş simüle edildi. Lütfen telefon ve adres bilgilerinizi tamamlayın.');
+    });
+    
+    document.getElementById('manualEntryBtn').addEventListener('click', () => {
+      profileLoginSection.classList.add('hidden');
+      profileForm.classList.remove('hidden');
+    });
+    
+    document.getElementById('profileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const formData = {
+        name: document.getElementById('profileName').value.trim(),
+        email: document.getElementById('profileEmail').value.trim(),
+        phone: document.getElementById('profilePhone').value.trim(),
+        address: document.getElementById('profileAddress').value.trim()
+      };
+      
+      if (!formData.name || !formData.email || !formData.phone || !formData.address) {
+        alert('Lütfen tüm alanları doldurun.');
+        return;
+      }
+      
+      saveProfile(formData);
+    });
+    
+    document.getElementById('editProfileBtn').addEventListener('click', () => {
+      if (userProfile) {
+        document.getElementById('profileName').value = userProfile.name;
+        document.getElementById('profileEmail').value = userProfile.email;
+        document.getElementById('profilePhone').value = userProfile.phone;
+        document.getElementById('profileAddress').value = userProfile.address;
+      }
+      
+      profileDisplay.classList.add('hidden');
+      profileForm.classList.remove('hidden');
+    });
+    
+    document.getElementById('clearProfileBtn').addEventListener('click', () => {
+      if (confirm('Profil bilgilerinizi silmek istediğinizden emin misiniz?')) {
+        userProfile = null;
+        localStorage.removeItem('emekcieller_profile');
+        document.getElementById('profileForm').reset();
+        updateProfileView();
+      }
+    });
+
+    // Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts(PRODUCTS);
+    renderCart();
+    applyFilters();
+
+    // Accessibility for Enter key on search
+    searchInput.addEventListener('keydown', (e)=> {
+      if(e.key==='Enter'){ e.preventDefault(); applyFilters(); }
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986e0c4985d73e85',t:'MTc1OTE3NTgzMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
